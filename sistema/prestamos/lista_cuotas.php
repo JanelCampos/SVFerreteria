@@ -53,7 +53,7 @@
                     ?>
                     <tr>
                         <td><?php echo $data['idPrestamo'] ?></td>
-                        <td>S/. <?php echo number_format((float)$data['montoCuota'], 1); ?></td>
+                        <td>S/. <?php echo number_format((float)$data['montoCuota'], 2); ?></td>
                         <td><?php echo $data['fechaCuota']; ?></td>
                         <?php 
                             $estado = $data['estado'];

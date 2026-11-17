@@ -801,8 +801,8 @@ function mostrarFormulario(idFormulario, id){
             .then(response => response.json())
             .then(data => {
                 document.getElementById('idPrestamo').value = data.idPrestamo;
-                document.getElementById('montoPagar').value = parseFloat(data.montoPagar).toFixed(1);
-                document.getElementById('monto').value = parseFloat(data.montoPagar).toFixed(1);
+                document.getElementById('montoPagar').value = parseFloat(data.montoPagar).toFixed(2);
+                document.getElementById('monto').value = parseFloat(data.montoPagar).toFixed(2);
                 document.getElementById('monto').focus();
                 document.getElementById('nombrePrestamista').value = data.nombre;
             })
@@ -872,9 +872,9 @@ function mostrarFormulario(idFormulario, id){
                     var saldoVenta = data.datos.saldo;
                     var totalPagado = ventaTotal - saldoVenta;
                     document.getElementById('idVenta').value = data.datos.IdVenta;
-                    document.getElementById('montoVenta').value = parseFloat(data.datos.Total).toFixed(1);
-                    document.getElementById('montoPagado').value = totalPagado.toFixed(1);
-                    document.getElementById('saldoVenta').value = parseFloat(data.datos.saldo).toFixed(1);
+                    document.getElementById('montoVenta').value = parseFloat(data.datos.Total).toFixed(2);
+                    document.getElementById('montoPagado').value = totalPagado.toFixed(2);
+                    document.getElementById('saldoVenta').value = parseFloat(data.datos.saldo).toFixed(2);
                 }else{
                     if (window.hideLegacyModal) {
                         window.hideLegacyModal(idFormulario);
@@ -890,8 +890,8 @@ function mostrarFormulario(idFormulario, id){
             .then(data => {
                 if(data.resultado){
                     document.getElementById('idPagarVentaPendiente').value = data.datos.IdVenta;
-                    document.getElementById('montoTotalVenta').value = parseFloat(data.datos.saldo.toFixed(1));
-                    document.getElementById('efectivoPendiente').value = parseFloat(data.datos.saldo.toFixed(1));
+                    document.getElementById('montoTotalVenta').value = parseFloat(data.datos.saldo.toFixed(2));
+                    document.getElementById('efectivoPendiente').value = parseFloat(data.datos.saldo.toFixed(2));
                     document.getElementById('utilidadVentaPendiente').value = parseFloat(data.datos.utilidad);
                 }else{
                     if (window.hideLegacyModal) {
@@ -1073,7 +1073,7 @@ function mostrarFormulario(idFormulario, id){
             if(data.resultado){
                 document.getElementById('idCuotaPago').value = data.datos.idCuota;
                 document.getElementById('idPrestamoPago').value = data.datos.idPrestamo;
-                document.getElementById('montoCuotaPago').value = parseFloat(data.datos.montoCuota).toFixed(1);
+                document.getElementById('montoCuotaPago').value = parseFloat(data.datos.montoCuota).toFixed(2);
             }else{
                 mostrarAlertaErrorTiempo(data.mensaje);
             }
@@ -1093,7 +1093,7 @@ function mostrarFormulario(idFormulario, id){
             if(data.resultado){
                 document.getElementById('idCuotaCancelar').value = data.datos.idCuota;
                 document.getElementById('idPrestamoCancelar').value = data.datos.idPrestamo;
-                document.getElementById('montoCuotaCancelar').value = parseFloat(data.datos.montoCuota).toFixed(1);
+                document.getElementById('montoCuotaCancelar').value = parseFloat(data.datos.montoCuota).toFixed(2);
             }else{
                 mostrarAlertaErrorTiempo(data.mensaje);
             }
@@ -1113,7 +1113,7 @@ function mostrarFormulario(idFormulario, id){
             if(data.resultado){
                 document.getElementById('idArticuloAñadir').value = data.datos.IdArticulo;
                 document.getElementById('nombreProductoAñadir').value = data.datos.Nombre;
-                document.getElementById('precio_compraAñadir').value = parseFloat(data.datos.Precio_Compra).toFixed(1);
+                document.getElementById('precio_compraAñadir').value = parseFloat(data.datos.Precio_Compra).toFixed(2);
                 document.getElementById('cantidadActualAñadir').value = data.datos.Cantidad;
                 var selA = document.getElementById('unidadAñadirSelect');
                 selA.innerHTML = '';
@@ -1153,9 +1153,9 @@ function mostrarFormulario(idFormulario, id){
                 document.getElementById('idArticuloeditar').value = data.datos.IdArticulo;
                 document.getElementById('codigoBarrasEditar').value = data.datos.codigoBarras;
                 document.getElementById('nombreProductoEditar').value = data.datos.Nombre;
-                document.getElementById('precioCompraEditar').value = parseFloat(data.datos.Precio_Compra).toFixed(1);
-                document.getElementById('precioVentaEditar').value = parseFloat(data.datos.Precio_Unitario).toFixed(1);
-                document.getElementById('precioMinimoEditar').value = parseFloat(data.datos.Precio_Minimo || 0).toFixed(1);
+                document.getElementById('precioCompraEditar').value = parseFloat(data.datos.Precio_Compra).toFixed(2);
+                document.getElementById('precioVentaEditar').value = parseFloat(data.datos.Precio_Unitario).toFixed(2);
+                document.getElementById('precioMinimoEditar').value = parseFloat(data.datos.Precio_Minimo || 0).toFixed(2);
                 document.getElementById('stockAlertaEditar').value = data.datos.Stock_Alerta || 5;
                 document.getElementById('unidadActual').value = data.datos.Unidad_Presentacion || 'unidad';
                 document.getElementById('proveedorActual').value = data.datos.nombreProveedor;
@@ -1255,9 +1255,9 @@ function mostrarFormulario(idFormulario, id){
                     var saldoVenta = data.datos.saldo;
                     var totalPagado = ventaTotal - saldoVenta;
                     document.getElementById('idVenta').value = data.datos.IdVenta;
-                    document.getElementById('montoVenta').value = parseFloat(data.datos.Total).toFixed(1);
-                    document.getElementById('montoPagado').value = totalPagado.toFixed(1);
-                    document.getElementById('saldoVenta').value = parseFloat(data.datos.saldo).toFixed(1);
+                    document.getElementById('montoVenta').value = parseFloat(data.datos.Total).toFixed(2);
+                    document.getElementById('montoPagado').value = totalPagado.toFixed(2);
+                    document.getElementById('saldoVenta').value = parseFloat(data.datos.saldo).toFixed(2);
                 }else{
                     if (window.hideLegacyModal) {
                         window.hideLegacyModal(idFormulario);
@@ -1273,8 +1273,8 @@ function mostrarFormulario(idFormulario, id){
             .then(data => {
                 if(data.resultado){
                     document.getElementById('idPagarVentaPendiente').value = data.datos.IdVenta;
-                    document.getElementById('montoTotalVenta').value = parseFloat(data.datos.saldo.toFixed(1));
-                    document.getElementById('efectivoPendiente').value = parseFloat(data.datos.saldo.toFixed(1));
+                    document.getElementById('montoTotalVenta').value = parseFloat(data.datos.saldo.toFixed(2));
+                    document.getElementById('efectivoPendiente').value = parseFloat(data.datos.saldo.toFixed(2));
                     document.getElementById('utilidadVentaPendiente').value = parseFloat(data.datos.utilidad);
                 }else{
                     if (window.hideLegacyModal) {
@@ -1323,8 +1323,8 @@ function mostrarFormulario(idFormulario, id){
             .then(data => {
                 if(data.resultado){
                     document.getElementById('idPagarVentaPendiente').value = data.datos.IdVenta;
-                    document.getElementById('montoTotalVenta').value = parseFloat(data.datos.saldo.toFixed(1));
-                    document.getElementById('efectivoPendiente').value = parseFloat(data.datos.saldo.toFixed(1));
+                    document.getElementById('montoTotalVenta').value = parseFloat(data.datos.saldo.toFixed(2));
+                    document.getElementById('efectivoPendiente').value = parseFloat(data.datos.saldo.toFixed(2));
                     document.getElementById('utilidadVentaPendiente').value = parseFloat(data.datos.utilidad);
                 }else{
                     if (window.hideLegacyModal) {
@@ -1344,9 +1344,9 @@ function mostrarFormulario(idFormulario, id){
                     var saldoVenta = data.datos.saldo;
                     var totalPagado = ventaTotal - saldoVenta;
                     document.getElementById('idVenta').value = data.datos.IdVenta;
-                    document.getElementById('montoVenta').value = parseFloat(data.datos.Total).toFixed(1);
-                    document.getElementById('montoPagado').value = totalPagado.toFixed(1);
-                    document.getElementById('saldoVenta').value = parseFloat(data.datos.saldo).toFixed(1);
+                    document.getElementById('montoVenta').value = parseFloat(data.datos.Total).toFixed(2);
+                    document.getElementById('montoPagado').value = totalPagado.toFixed(2);
+                    document.getElementById('saldoVenta').value = parseFloat(data.datos.saldo).toFixed(2);
                 }else{
                     if (window.hideLegacyModal) {
                         window.hideLegacyModal(idFormulario);
@@ -2519,8 +2519,8 @@ function buscarVenta(page = 1){
                     <td>${item.nempl}</td>
                     <td>${item.dniCliente}</td>
                     <td>${item.Nombre}</td>
-                    <td>S/. ${item.Total}</td>
-                    ${rolUsuario == 1 ? `<td>S/. ${item.utilidad}</td>` : ""}
+                    <td>S/. ${Number(item.Total).toFixed(2)}</td>
+                    ${rolUsuario == 1 ? `<td>S/. ${Number(item.utilidad).toFixed(2)}</td>` : ""}
                     <td>
                         <div class="div_acciones">
                             <div>
@@ -2537,7 +2537,7 @@ function buscarVenta(page = 1){
                         </span>
                     </td>
                     <td>${item.Medio_Pago}</td>
-                    <td>${item.saldo.toFixed(1)}</td>
+                    <td>${item.saldo.toFixed(2)}</td>
                     <td>
                         <div class="btn-group dropend">
                             <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -2621,8 +2621,8 @@ function buscarVentaDia(page = 1){
                     <td>${item.nempl}</td>
                     <td>${item.dniCliente}</td>
                     <td>${item.Nombre}</td>
-                    <td>S/. ${item.Total}</td>
-                    ${rolUsuario == 1 ? `<td>S/. ${item.utilidad}</td>` : ""}
+                    <td>S/. ${Number(item.Total).toFixed(2)}</td>
+                    ${rolUsuario == 1 ? `<td>S/. ${Number(item.utilidad).toFixed(2)}</td>` : ""}
                     <td>
                         <div class="div_acciones">
                             <div>
@@ -2639,7 +2639,7 @@ function buscarVentaDia(page = 1){
                         </span>
                     </td>
                     <td>${item.Medio_Pago}</td>
-                    <td>${item.saldo.toFixed(1)}</td>
+                    <td>${item.saldo.toFixed(2)}</td>
                     ${rolUsuario == 1 ? `
                         <td>
                             <div class="btn-group dropend">
@@ -2754,8 +2754,8 @@ function buscarVentaMes(page = 1){
                     <td>${item.nempl}</td>
                     <td>${item.dniCliente}</td>
                     <td>${item.Nombre}</td>
-                    <td>S/. ${item.Total}</td>
-                    ${rolUsuario == 1 ? `<td>S/. ${item.utilidad}</td>` : ""}
+                    <td>S/. ${Number(item.Total).toFixed(2)}</td>
+                    ${rolUsuario == 1 ? `<td>S/. ${Number(item.utilidad).toFixed(2)}</td>` : ""}
                     <td>
                         <div class="div_acciones">
                             <div>
@@ -2770,7 +2770,7 @@ function buscarVentaMes(page = 1){
                         <span class="badge ${claseEstado}">${item.Estado}</span>
                     </td>
                     <td>${item.Medio_Pago}</td>
-                    <td>${item.saldo.toFixed(1)}</td>
+                    <td>${item.saldo.toFixed(2)}</td>
                     <td>
                         <div class="btn-group dropend">
                             <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -2846,8 +2846,8 @@ function buscarPMV(page = 1){
                     <td>${item.Cod_Articulo}</td>
                     <td>${item.Nombre}</td>
                     <td>${item.Cantidad}</td>
-                    <td>${Number(item.Precio_Compra).toFixed(1)}</td>
-                    <td>${Number(item.Precio_Unitario).toFixed(1)}</td>
+                    <td>${Number(item.Precio_Compra).toFixed(2)}</td>
+                    <td>${Number(item.Precio_Unitario).toFixed(2)}</td>
                     <td>${item.nombreProv}</td>
                     <td>${item.cantidadVendida}</td>
                     <td>${item.gananciaGenerada}</td>
@@ -2910,7 +2910,7 @@ function buscarGastoMes(page = 1){
                 var fila = `<tr>
                     <td>${item.idGastos}</td>
                     <td>${item.descripcion}</td>
-                    <td>${item.montoGasto.toFixed(1)}</td>
+                    <td>${item.montoGasto.toFixed(2)}</td>
                     <td>${item.fechaGasto}</td>
                     <td>${item.medioPago}</td>
                     <td>${item.tipoGasto}</td>
@@ -2981,7 +2981,7 @@ function buscarGasto(page = 1){
                 var fila = `<tr>
                     <td>${item.idGastos}</td>
                     <td>${item.descripcion}</td>
-                    <td>${item.montoGasto.toFixed(1)}</td>
+                    <td>${item.montoGasto.toFixed(2)}</td>
                     <td>${item.fechaGasto}</td>
                     <td>${item.medioPago}</td>
                     <td>${item.tipoGasto}</td>
@@ -3042,7 +3042,7 @@ function buscarGastoDia(page = 1){
                 var fila = `<tr>
                     <td>${item.idGastos}</td>
                     <td>${item.descripcion}</td>
-                    <td>${item.montoGasto.toFixed(1)}</td>
+                    <td>${item.montoGasto.toFixed(2)}</td>
                     <td>${item.fechaGasto}</td>
                     <td>${item.medioPago}</td>
                     <td>${item.tipoGasto}</td>
@@ -3232,9 +3232,9 @@ function buscarArticulo(page = 1){
                     <td>${data.Cantidad}${badgeStock}</td>
                     <td>${data.Stock_Alerta}</td>
                     <td>${data.Unidad_Presentacion}</td>
-                    ${rolUsuario == 1 ? `<td>S/. ${Number(data.Precio_Compra).toFixed(1)}</td>` : "" }
-                    <td>S/. ${Number(data.Precio_Unitario).toFixed(1)}</td>
-                    <td>S/. ${Number(data.Precio_Minimo || 0).toFixed(1)}</td>
+                    ${rolUsuario == 1 ? `<td>S/. ${Number(data.Precio_Compra).toFixed(2)}</td>` : "" }
+                    <td>S/. ${Number(data.Precio_Unitario).toFixed(2)}</td>
+                    <td>S/. ${Number(data.Precio_Minimo || 0).toFixed(2)}</td>
                     ${rolUsuario == 1 ? `<td>${data.nombreP}</td>` : "" }
                     ${rolUsuario == 1 ? `
                         <td>
@@ -3688,8 +3688,8 @@ function buscarCliente(page = 1){
                     <td>${data.Fecha_Registro}</td>
                     <td>${data.cantidadCompras}</td>
                     ${rolUsuario == 1 ? `
-                        <td>S/. ${parseFloat(data.montoCompras || 0).toFixed(1)}</td>
-                        <td>S/. ${parseFloat(data.gananciaGenerada || 0).toFixed(1)}</td>
+                        <td>S/. ${parseFloat(data.montoCompras || 0).toFixed(2)}</td>
+                        <td>S/. ${parseFloat(data.gananciaGenerada || 0).toFixed(2)}</td>
                         <td>
                             <div class="btn-group dropend">
                                 <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -4115,7 +4115,7 @@ function añadirStock(){
             .then(articulo => {
                 ocultarFormulario('añadirStock');
                 document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(4)').textContent = articulo.datos.Cantidad;
-                document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(7)').textContent = parseFloat(articulo.datos.Precio_Compra).toFixed(1);
+                document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(7)').textContent = parseFloat(articulo.datos.Precio_Compra).toFixed(2);
                 mostrarAlertaExito(data.mensaje);
             })
              .catch(error => {
@@ -4304,8 +4304,8 @@ function agregarFilaUnidad(data){
     html += '<option value="Otro" '+(u.Unidad==='Otro'?'selected':'')+'>Otro</option>';
     html += '</select></div>';
     html += '<div class="col-2"><input type="number" step="0.0001" class="form-control form-control-sm" name="u_factor" placeholder="Factor x unidad base" value="'+(u.FactorEquivalencia||1)+'"></div>';
-    html += '<div class="col-2"><input type="number" step="0.1" class="form-control form-control-sm" name="u_precio" placeholder="Precio venta" value="'+(parseFloat(u.PrecioVenta) || 0).toFixed(1)+'"></div>';
-    html += '<div class="col-2"><input type="number" step="0.1" class="form-control form-control-sm" name="u_minimo" placeholder="Precio mínimo" value="'+(parseFloat(u.PrecioMinimo) || 0).toFixed(1)+'"></div>';
+    html += '<div class="col-2"><input type="number" step="0.01" class="form-control form-control-sm" name="u_precio" placeholder="Precio venta" value="'+(parseFloat(u.PrecioVenta) || 0).toFixed(2)+'"></div>';
+    html += '<div class="col-2"><input type="number" step="0.01" class="form-control form-control-sm" name="u_minimo" placeholder="Precio mínimo" value="'+(parseFloat(u.PrecioMinimo) || 0).toFixed(2)+'"></div>';
     html += '<div class="col-1 text-center"><input type="checkbox" name="u_pred" '+(u.EsPredeterminada?'checked':'')+'></div>';
     html += '<div class="col-1"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest(\'.unidad-row\').remove()"><i class="fas fa-trash"></i></button></div>';
     html += '</div>';
