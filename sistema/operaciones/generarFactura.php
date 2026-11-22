@@ -63,8 +63,8 @@
             $pdf->Cell(90,6,mb_convert_encoding($fila["nombreArticulo"], 'ISO-8859-1', 'UTF-8'),1,0,'L',1);
             $pdf->Cell(25,6,$fila["Cantidad"] . ' ' . $fila["unidad"],1,0,'C',1);
             $pdf->Cell(25,6,$fila["Descuento"] . '%',1,0,'C',1);
-            $pdf->Cell(25,6,'S/. '.number_format($precioVenta, 1),1,0,'C',1);
-            $pdf->Cell(25,6,'S/. '.number_format($subTotal, 1),1,1,'C',1);
+            $pdf->Cell(25,6,'S/. '.number_format($precioVenta, 2),1,0,'C',1);
+            $pdf->Cell(25,6,'S/. '.number_format($subTotal, 2),1,1,'C',1);
             $total = $fila["Total"];
         }
         $pdf->Ln(105);

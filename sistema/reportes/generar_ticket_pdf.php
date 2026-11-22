@@ -103,10 +103,6 @@ if (isset($_GET['idVenta'])) {
         $unidad = isset($item['Unidad']) ? $item['Unidad'] : '';
         $porcentajeDescuento = isset($item['porcentajeDescuento']) ? $item['porcentajeDescuento'] : '';
         $precioVenta = floatval($item['precio_venta']);
-        if($cantidad > 0 && $cantidad < 1){
-            $precioVenta = $item['totalVentaArticulo'];
-        }
-
         if($porcentajeDescuento > 0){
             $precioVenta = $item['precioConDescuento'];
         }
@@ -124,7 +120,7 @@ if (isset($_GET['idVenta'])) {
         $pdf->SetXY($x + $nameWidth, $y);
         $pdf->Cell($qtyWidth, 4, number_format($cantidad, 1) . ' ' . $unidad, 0, 0, 'R');
         $pdf->Cell($dsctWidth, 4, number_format($porcentajeDescuento, 1) . '%', 0, 0, 'R');
-        $pdf->Cell($priceWidth, 4, number_format($precioVenta, 1), 0, 1,'R');
+        $pdf->Cell($priceWidth, 4, number_format($precioVenta, 2), 0, 1,'R');
 
         // Mover el cursor a la línea más baja usada (si el nombre ocupó más de una línea)
         $pdf->SetY(max($yAfter, $pdf->GetY()));

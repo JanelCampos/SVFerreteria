@@ -33,10 +33,10 @@
                                 $precioEfectivo = (isset($producto['PrecioConDescuento']) && floatval($producto['PrecioConDescuento']) > 0)
                                     ? floatval($producto['PrecioConDescuento'])
                                     : floatval($producto['precio_venta']);
-                                $totalVenta += $precioEfectivo * floatval($producto['cantidad']);
+                                $totalVenta += round($precioEfectivo * floatval($producto['cantidad']), 2);
                                 $totalGanancias += floatval($producto['Ganancias']);
                             }
-                            $totalVenta = round($totalVenta, 2);
+                            $totalVenta = ceil(round($totalVenta, 2) * 10) / 10;
                             $totalVentaCentimos = (int) round($totalVenta * 100);
                             $estadoVenta = isset($input['estadoVenta']) ? $input['estadoVenta'] : null;
                             $metodoPago = isset($input['metodoPago']) ? $input['metodoPago'] : null;

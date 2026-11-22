@@ -118,7 +118,7 @@ $(document).ready(function() {
                         // Utilizar $.each para iterar sobre el array
                         $.each(data, function(i, item) {
                             $('#resultadoBusqueda').append(item.IdArticulo + ' - ' + item.Nombre + ' - ' +
-                                item.Cantidad + ' - ' + parseFloat(item.Precio_Unitario).toFixed(1) + '<br>');
+                                item.Cantidad + ' - ' + parseFloat(item.Precio_Unitario).toFixed(2) + '<br>');
                         });
                     }
                 },
@@ -268,8 +268,8 @@ $(document).ready(function() {
                             $('#txt_nombre').html(info.Nombre);
                             $('#txt_existencia').html(info.Cantidad);
                             $('#txt_cant_producto').val('1');
-                            $('#txt_precio').val(parseFloat(info.Precio_Unitario).toFixed(1));
-                            $('#txt_precio_total').html(parseFloat(info.Precio_Unitario).toFixed(1));
+                            $('#txt_precio').val(parseFloat(info.Precio_Unitario).toFixed(2));
+                            $('#txt_precio_total').html(parseFloat(info.Precio_Unitario).toFixed(2));
 
                             //Activar Cantidad
                             $('#txt_cant_producto').removeAttr('disabled');
@@ -822,8 +822,8 @@ function mostrarFormulario(idFormulario, id){
                 document.getElementById('stockProducto').value = data.Cantidad;
                 document.getElementById('cantidadActual').value = data.Cantidad;
                 var precioMinimo = parseFloat(data.Precio_Minimo) || 0;
-                document.getElementById('precioMinimoArticulo').value = precioMinimo.toFixed(1);
-                document.getElementById('precioMinimoMostrar').value = precioMinimo.toFixed(1);
+                document.getElementById('precioMinimoArticulo').value = precioMinimo.toFixed(2);
+                document.getElementById('precioMinimoMostrar').value = precioMinimo.toFixed(2);
                 var unidadBase = data.Unidad_Base || 'unidad';
                 var selectUdM = document.getElementById('unidadVenta');
                 selectUdM.innerHTML = '';
@@ -859,7 +859,7 @@ function mostrarFormulario(idFormulario, id){
                     infoHtml = 'Sin descuentos escalonados configurados para este artículo.';
                 }
                 document.getElementById('infoDescuentosEscalonados').innerHTML = infoHtml;
-                document.getElementById('precioVenta').value = parseFloat(data.Precio_Unitario || 0).toFixed(1);
+                document.getElementById('precioVenta').value = parseFloat(data.Precio_Unitario || 0).toFixed(2);
                 document.getElementById('stockVenta').value = 1;
                 cambiarUnidadVenta();
             })
@@ -1524,7 +1524,7 @@ async function get_articulo(id) {
         let resultadosHtml = '<ul> <h5>Resultados encontrados: '+ data.length + '</h5>';
         data.forEach(item => {
             resultadosHtml += `
-                <button type="button" class="list-group-item list-group-item-action list-group-item-info mt-1 rounded-end"  onclick="mostrarFormulario('añadirProducto',${item.IdArticulo})">${item.Nombre} - ${item.Cantidad} - ${rolUsuario == 1 ? Number(item.Precio_Compra).toFixed(1) : ""}</button>
+                <button type="button" class="list-group-item list-group-item-action list-group-item-info mt-1 rounded-end"  onclick="mostrarFormulario('añadirProducto',${item.IdArticulo})">${item.Nombre} - ${item.Cantidad} - ${rolUsuario == 1 ? Number(item.Precio_Compra).toFixed(2) : ""}</button>
             `;
         });
         resultadosHtml += '</ul>';
@@ -1764,10 +1764,10 @@ function cambiarUnidadVenta(){
 
     document.getElementById('factorAplicado').value = factor.toFixed(4);
     document.getElementById('unidadSeleccionada').value = unidad;
-    document.getElementById('precioVenta').value = precioVentaUdM.toFixed(1);
-    document.getElementById('precioMinimoMostrar').value = precioMinimo.toFixed(1);
+    document.getElementById('precioVenta').value = precioVentaUdM.toFixed(2);
+    document.getElementById('precioMinimoMostrar').value = precioMinimo.toFixed(2);
     document.getElementById('stockProducto').value = (parseFloat(cantidadActual.value) * factor).toFixed(2);
-    document.getElementById('precioMinimoArticulo').value = precioMinimo.toFixed(1);
+    document.getElementById('precioMinimoArticulo').value = precioMinimo.toFixed(2);
 
     calcularDescuentoVenta();
     actualizarEquivalenteVenta();
@@ -1811,12 +1811,12 @@ function calcularDescuentoVenta(){
             break;
         }
     }
-    var precioConDescuento = precioUdM * (1 - (porcentajeDto / 100));
+    var precioConDescuento = Number((precioUdM * (1 - (porcentajeDto / 100))).toFixed(2));
     var subTotal = precioConDescuento * cantidad;
     document.getElementById('descuentoMostrar').value = porcentajeDto.toFixed(2);
     document.getElementById('porcentajeDescuentoAplicado').value = porcentajeDto.toFixed(4);
-    document.getElementById('precioConDescuentoMostrar').value = precioConDescuento.toFixed(1);
-    document.getElementById('subTotalMostrar').value = 'S/. ' + subTotal.toFixed(1);
+    document.getElementById('precioConDescuentoMostrar').value = precioConDescuento.toFixed(2);
+    document.getElementById('subTotalMostrar').value = 'S/. ' + subTotal.toFixed(2);
     var inpPrecioVenta = document.getElementById('precioVenta');
     var inpSubTotal = document.getElementById('subTotalMostrar');
     if(aplicarDescuento){
@@ -1913,23 +1913,23 @@ function mostrarDatosVenta(data) {
         const precioUnitario = parseFloat(item.PrecioConDescuento != null && item.PrecioConDescuento > 0 ? item.PrecioConDescuento : item.precio_venta) || 0;
         const unidad = item.Unidad || '-';
         const porcentajeDto = parseFloat(item.PorcentajeDescuento) || 0;
-        const subTotal = cantidad * precioUnitario;
+        const subTotal = Number((cantidad * precioUnitario).toFixed(2));
         totalVenta += subTotal;
         resultadosHtml += `
             <tr>
                 <td class="text-wrap" style="max-width:180px; overflow-wrap: break-word;" title="${nombreArticulo}">${nombreArticulo}</td>
                 <td>${cantidad}</td>
                 <td>${unidad}</td>
-                <td>S/. ${precioUnitario.toFixed(1)}</td>
+                <td>S/. ${precioUnitario.toFixed(2)}</td>
                 <td>${porcentajeDto > 0 ? porcentajeDto.toFixed(2) + '%' : '-'}</td>
-                <td>S/. ${subTotal.toFixed(1)}</td>
+                <td>S/. ${subTotal.toFixed(2)}</td>
                 <td>
                     <button type="button" class="btn btn-danger btn-sm" onclick="quitarProducto(${item.correlativo})"><i class="far fa-trash-alt"></i></button>
                 </td>
             </tr>
         `;
     });
-    totalVenta = Number(totalVenta.toFixed(1));
+    totalVenta = totalVenta > 0 ? Math.ceil((totalVenta - 1e-9) * 10) / 10 : 0;
     resultadosHtml += `
         <tr>
             <td colspan="5" class="text-end"><strong>Total</strong></td>
@@ -5312,7 +5312,7 @@ function buscarArticulosCot() {
         var html = '';
         resp.datos.forEach(function(a) {
             var stock = parseFloat(a.Cantidad) || 0;
-            var precio = 'S/. ' + (parseFloat(a.Precio_Unitario) || 0).toFixed(1);
+            var precio = 'S/. ' + (parseFloat(a.Precio_Unitario) || 0).toFixed(2);
             html += '<button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start" onclick="mostrarFormularioCot(\'añadirProductoCotizacion\',' + a.IdArticulo + ')">'
                 + '<div><div class="fw-semibold">' + a.Nombre + '</div><div class="small text-muted">Stock: ' + stock + ' ' + (a.Unidad_Base || 'u.') + (a.Cod_Barra ? ' • Cod: ' + a.Cod_Barra : '') + '</div></div>'
                 + '<span class="badge text-bg-primary rounded-pill ms-2">' + precio + '</span></button>';
@@ -5340,13 +5340,13 @@ function mostrarDatosCotizacion(data) {
             var prec = parseFloat(item.PrecioConDescuento) || parseFloat(item.precio_venta) || 0;
             var dto = parseFloat(item.PorcentajeDescuento) || 0;
             var udm = item.Unidad || 'u.';
-            var subt = cant * prec;
+            var subt = Number((cant * prec).toFixed(2));
             total += subt;
             rows += '<tr>'
                 + '<td>' + item.nombreArticulo + '</td>'
                 + '<td class="text-end">' + cant + '</td>'
                 + '<td><span class="badge text-bg-light text-dark border">' + udm + '</span></td>'
-                + '<td class="text-end">S/. ' + prec.toFixed(1) + '</td>'
+                + '<td class="text-end">S/. ' + prec.toFixed(2) + '</td>'
                 + '<td class="text-end">' + (dto > 0 ? dto.toFixed(2) + '%' : '-') + '</td>'
                 + '<td class="text-end fw-semibold">S/. ' + subt.toFixed(1) + '</td>'
                 + '<td><button class="btn btn-sm btn-outline-danger" onclick="quitarProductoTempCotizacion(' + item.correlativo + ')"><i class="fa-solid fa-trash"></i></button></td>'
@@ -5356,6 +5356,7 @@ function mostrarDatosCotizacion(data) {
         rows = '<tr><td colspan="7" class="text-center small text-muted py-3">No hay articulos agregados. Busque y agregue productos.</td></tr>';
     }
     document.getElementById('datosCotizacion').innerHTML = rows;
+    total = total > 0 ? Math.ceil((total - 1e-9) * 10) / 10 : 0;
     if (document.getElementById('totalCotizacion')) document.getElementById('totalCotizacion').value = 'S/. ' + total.toFixed(1);
 }
 
@@ -5384,9 +5385,9 @@ function mostrarFormularioCot(nombre, idArticulo) {
         if (document.getElementById('categoriaArticuloCot')) document.getElementById('categoriaArticuloCot').value = d.NombreCategoria || '';
         var stock = parseFloat(d.Cantidad) || 0;
         if (document.getElementById('stockActualCot')) document.getElementById('stockActualCot').value = stock + ' ' + (d.Unidad_Base || 'u.');
-        if (document.getElementById('precioVentaMostrarCot')) document.getElementById('precioVentaMostrarCot').value = (parseFloat(d.Precio_Unitario) || 0).toFixed(1);
-        if (document.getElementById('precioMinimoArticuloCot')) document.getElementById('precioMinimoArticuloCot').value = (parseFloat(d.Precio_Minimo) || 0).toFixed(1);
-        if (document.getElementById('precioMinimoMostrarCot')) document.getElementById('precioMinimoMostrarCot').value = (parseFloat(d.Precio_Minimo) || 0).toFixed(1);
+        if (document.getElementById('precioVentaMostrarCot')) document.getElementById('precioVentaMostrarCot').value = (parseFloat(d.Precio_Unitario) || 0).toFixed(2);
+        if (document.getElementById('precioMinimoArticuloCot')) document.getElementById('precioMinimoArticuloCot').value = (parseFloat(d.Precio_Minimo) || 0).toFixed(2);
+        if (document.getElementById('precioMinimoMostrarCot')) document.getElementById('precioMinimoMostrarCot').value = (parseFloat(d.Precio_Minimo) || 0).toFixed(2);
         if (document.getElementById('cantidadVentaCot')) document.getElementById('cantidadVentaCot').value = 1;
         var unidades = resp.unidades && resp.unidades.length ? resp.unidades : [{Unidad: (d.Unidad_Base || 'u.'), Factor: 1}];
         var sel = document.getElementById('unidadVentaCot');
@@ -5429,7 +5430,7 @@ function cambiarUnidadVentaCotizacion() {
     if (document.getElementById('factorMostrarCot')) document.getElementById('factorMostrarCot').value = factor.toFixed(4);
     if (document.getElementById('factorAplicadoCot')) document.getElementById('factorAplicadoCot').value = factor.toFixed(4);
     if (document.getElementById('unidadSeleccionadaCot')) document.getElementById('unidadSeleccionadaCot').value = opt.value;
-    if (document.getElementById('precioVentaMostrarCot')) document.getElementById('precioVentaMostrarCot').value = precioUdM.toFixed(1);
+    if (document.getElementById('precioVentaMostrarCot')) document.getElementById('precioVentaMostrarCot').value = precioUdM.toFixed(2);
     calcularDescuentoVentaCotizacion();
     actualizarEquivalenteVentaCot();
 }
@@ -5466,12 +5467,12 @@ function calcularDescuentoVentaCotizacion() {
         var min = parseFloat(dtos[i].CantMinima || dtos[i].CantidadMinima || 0);
         if (cantidadEnBase >= min) { porcentajeDto = parseFloat(dtos[i].PorcentajeDescuento || dtos[i].Porcentaje || 0); break; }
     }
-    var precioConDescuento = precioUdM * (1 - (porcentajeDto / 100));
+    var precioConDescuento = Number((precioUdM * (1 - (porcentajeDto / 100))).toFixed(2));
     var sub = precioConDescuento * cantidad;
     if (document.getElementById('descuentoMostrarCot')) document.getElementById('descuentoMostrarCot').value = porcentajeDto.toFixed(2) + '%';
     if (document.getElementById('porcentajeDescuentoAplicadoCot')) document.getElementById('porcentajeDescuentoAplicadoCot').value = porcentajeDto.toFixed(2);
-    if (document.getElementById('precioConDescuentoMostrarCot')) document.getElementById('precioConDescuentoMostrarCot').value = precioConDescuento.toFixed(1);
-    if (document.getElementById('subTotalMostrarCot')) document.getElementById('subTotalMostrarCot').value = sub.toFixed(1);
+    if (document.getElementById('precioConDescuentoMostrarCot')) document.getElementById('precioConDescuentoMostrarCot').value = precioConDescuento.toFixed(2);
+    if (document.getElementById('subTotalMostrarCot')) document.getElementById('subTotalMostrarCot').value = sub.toFixed(2);
     actualizarEquivalenteVentaCot();
 }
 
@@ -5489,11 +5490,11 @@ function añadirProductoCotizacion() {
         + '?id=' + encodeURIComponent(idArticulo)
         + '&cantidad=' + encodeURIComponent(cantidad)
         + '&precioCompra=0'
-        + '&precioVenta=' + encodeURIComponent(precioVentaUdM.toFixed(1))
+        + '&precioVenta=' + encodeURIComponent(precioVentaUdM.toFixed(2))
         + '&unidad=' + encodeURIComponent(unidad)
         + '&factorAplicado=' + encodeURIComponent(factor.toFixed(4))
         + '&porcentajeDescuento=' + encodeURIComponent(porcentajeDto.toFixed(2))
-        + '&precioConDescuento=' + encodeURIComponent(precioConDescuento.toFixed(1));
+        + '&precioConDescuento=' + encodeURIComponent(precioConDescuento.toFixed(2));
     fetch(url).then(r => r.json()).then(d => {
         if (d.resultado) {
             mostrarDatosCotizacion(d.datos || []);

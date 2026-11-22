@@ -275,7 +275,7 @@
                     <div class="row g-2 mb-3">
                         <div class="col-md-6">
                             <label for="precioVenta" class="form-label">Precio de venta (UdM)</label>
-                            <input type="number" id="precioVenta" name="precioVenta" step="0.1" class="form-control" required oninput="calcularDescuentoVenta()">
+                            <input type="number" id="precioVenta" name="precioVenta" step="0.01" class="form-control" required oninput="calcularDescuentoVenta()">
                         </div>
                         <div class="col-md-6">
                             <label for="precioMinimoMostrar" class="form-label">Precio mínimo</label>
@@ -304,7 +304,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label mb-1">Precio c/descuento</label>
-                                    <input type="number" id="precioConDescuentoMostrar" class="form-control form-control-sm" readonly step="0.1">
+                                    <input type="number" id="precioConDescuentoMostrar" class="form-control form-control-sm" readonly step="0.01">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="form-label mb-1">Subtotal</label>

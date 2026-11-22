@@ -136,9 +136,10 @@
     foreach ($detalle as $item) {
         $precioConDto = floatval(isset($item['PrecioConDescuento']) && $item['PrecioConDescuento'] > 0 ? $item['PrecioConDescuento'] : (isset($item['precio_venta']) ? $item['precio_venta'] : 0));
         $cantidad = floatval(isset($item['cantidad']) ? $item['cantidad'] : (isset($item['Cantidad']) ? $item['Cantidad'] : 0));
-        $subTotal += $precioConDto * $cantidad;
+        $subTotal += round($precioConDto * $cantidad, 2);
     }
-    $total = $subTotal;
+    $subTotal = round($subTotal, 2);
+    $total = ceil($subTotal * 10) / 10;
 
     $idCotizacion = null;
     $estado = 'vigente';
@@ -168,7 +169,7 @@
             $precioUnitario = floatval(isset($item['precio_venta']) ? $item['precio_venta'] : (isset($item['PrecioUnitario']) ? $item['PrecioUnitario'] : 0));
             $porcentajeDto = floatval(isset($item['PorcentajeDescuento']) ? $item['PorcentajeDescuento'] : 0);
             $precioConDto = floatval(isset($item['PrecioConDescuento']) && $item['PrecioConDescuento'] > 0 ? $item['PrecioConDescuento'] : $precioUnitario);
-            $subTotalDet = $precioConDto * $cantidad;
+            $subTotalDet = round($precioConDto * $cantidad, 2);
             $unidad = isset($item['Unidad']) ? $item['Unidad'] : (isset($item['unidad']) ? $item['unidad'] : '-');
             $factorAplicado = floatval(isset($item['FactorAplicado']) ? $item['FactorAplicado'] : 1);
 
