@@ -256,7 +256,7 @@
 
     function actualizarStock($conexionDB){
         $queryTemp = $conexionDB->prepare("
-            SELECT codArticulo, cantidad
+            SELECT codArticulo, cantidad, FactorAplicado
             FROM detalle_temp
         ");
         if($queryTemp){
@@ -264,7 +264,11 @@
                 $resultTemp = $queryTemp->get_result();
                 while($dataTemp = $resultTemp->fetch_assoc()){
                     $codArticulo = $dataTemp['codArticulo'];
-                    $cantidadVendida = $dataTemp['cantidad'];
+                    $factorAplicado = floatval($dataTemp['FactorAplicado'] ?? 1);
+                    if ($factorAplicado <= 0) {
+                        return false;
+                    }
+                    $cantidadVendida = round(floatval($dataTemp['cantidad']) / $factorAplicado, 8);
                     $queryArticulo = $conexionDB->prepare("
                         SELECT Cantidad
                         FROM articulos

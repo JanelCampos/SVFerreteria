@@ -13,7 +13,7 @@
 
 
         <p><?php echo $resultado["IdArticulo"]; ?> - <?php echo $resultado["Nombre"] ?> - 
-        <?php echo $resultado['Cantidad'] ?> - S/.<?php echo number_format((float)$resultado["Precio_Unitario"], 2) ?></p>
+        <?php echo number_format((float) $resultado['Cantidad'], 1, '.', '') ?> - S/.<?php echo number_format((float)$resultado["Precio_Unitario"], 2) ?></p>
 
 
 <?php } ?>

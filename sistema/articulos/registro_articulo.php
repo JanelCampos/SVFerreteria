@@ -35,6 +35,10 @@
             echo json_encode(['resultado' => false, 'mensaje' => 'Complete nombre, categoría, proveedor y precio de venta']);
             exit;
         }
+        if (mb_strlen($nombre, 'UTF-8') > 255) {
+            echo json_encode(['resultado' => false, 'mensaje' => 'El nombre del artículo no puede superar los 255 caracteres']);
+            exit;
+        }
 
         function tieneArticuloPorNombre($db, $nom, $excluir = 0) {
             $c = 0;
@@ -163,7 +167,7 @@
                     </div>
                     <div class="col-md-3">
                         <label for="nombre" class="form-label">Nombre del artículo</label>
-                        <input type="text" name="nombre" id="nombre" class="form-control form-control-sm" placeholder="Nombre del artículo" required>
+                        <input type="text" name="nombre" id="nombre" class="form-control form-control-sm" placeholder="Nombre del artículo" maxlength="255" required>
                     </div>
                     <div class="col-md-3">
                         <label for="proveedor" class="form-label">Proveedor</label>
@@ -230,7 +234,7 @@
                             <option value="Saco">Saco (Saco)</option>
                             <option value="Bol">Bolsa (Bol)</option>
                             <option value="Cja">Caja (Cja)</option>
-                            <option value="Pap">Paquete (Pap)</option>
+                            <option value="Paq">Paquete (Paq)</option>
                             <option value="Bto">Bulto (Bto)</option>
                             <option value="Rllo">Rollo (Rllo)</option>
                             <option value="Cte">Carrete (Cte)</option>
@@ -239,6 +243,8 @@
                             <option value="Jgo">juego (Jgo)</option>
                             <option value="Par">Par (Par)</option>
                             <option value="Doc">Docena (Doc)</option>
+                            <option value="Cto">Ciento (Cto)</option>
+                            <option value="Mil">Millar (Mil)</option>
                             <option value="Bld">Balde (Bld)</option>
                             <option value="Gal">Galón (Gal)</option>
                             <option value="Otro">Otro</option>

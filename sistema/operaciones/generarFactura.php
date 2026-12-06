@@ -14,19 +14,21 @@
 	$pdf->SetFont('Arial','B',10);
 	
     // son los Títulos de la tabla
-    $pdf->Cell(90,8,mb_convert_encoding('Producto', 'ISO-8859-1', 'UTF-8'),1,0,'C',1);
+    $pdf->Cell(25,8,mb_convert_encoding('Código', 'ISO-8859-1', 'UTF-8'),1,0,'C',1);
+    $pdf->Cell(65,8,mb_convert_encoding('Producto', 'ISO-8859-1', 'UTF-8'),1,0,'C',1);
     $pdf->Cell(25,8,'Cantidad',1,0,'C',1);
     $pdf->Cell(25,8,'Descuento',1,0,'C',1);
     $pdf->Cell(25,8,'Precio',1,0,'C',1);
     $pdf->Cell(25,8,'Sub total',1,1,'C',1);
 
 
-	$sqlp = "SELECT dva.Cod_articulo,dva.nombreArticulo, dva.Cantidad, dva.precio_venta, 
+	$sqlp = "SELECT dva.Cod_articulo, a.codigoBarras as codigoArticulo, dva.nombreArticulo, dva.Cantidad, dva.precio_venta,
 					(dva.Cantidad * dva.precio_venta) as precio_total, v.Total,
                     (v.efectivo + v.tarjeta) as importeTotal, v.saldo, v.vuelto, dva.unidad,
                     dva.PorcentajeDescuento as Descuento, dva.PrecioConDescuento as precioConDescuento, dva.Total as subTotal
                     FROM ventas v
                     INNER JOIN detalle_venta_articulos dva ON dva.Cod_Venta = v.IdVenta
+                    LEFT JOIN articulos a ON a.IdArticulo = dva.Cod_articulo
 					WHERE v.IdVenta = $noFactura";
 	$queryprod = $conexionDB->query($sqlp);
 
@@ -60,11 +62,25 @@
 
             $subTotal = $cantidad * $precioVenta;
 
-            $pdf->Cell(90,6,mb_convert_encoding($fila["nombreArticulo"], 'ISO-8859-1', 'UTF-8'),1,0,'L',1);
-            $pdf->Cell(25,6,$fila["Cantidad"] . ' ' . $fila["unidad"],1,0,'C',1);
-            $pdf->Cell(25,6,$fila["Descuento"] . '%',1,0,'C',1);
-            $pdf->Cell(25,6,'S/. '.number_format($precioVenta, 2),1,0,'C',1);
-            $pdf->Cell(25,6,'S/. '.number_format($subTotal, 2),1,1,'C',1);
+            $codigoArticulo = trim((string) ($fila['codigoArticulo'] ?? ''));
+            if ($codigoArticulo === '') {
+                $codigoArticulo = (string) $fila['Cod_articulo'];
+            }
+
+            $inicioX = $pdf->GetX();
+            $inicioY = $pdf->GetY();
+            $productoX = $inicioX + 25;
+            $pdf->SetXY($productoX, $inicioY);
+            $pdf->MultiCell(65,6,mb_convert_encoding($fila["nombreArticulo"], 'ISO-8859-1', 'UTF-8'),1,'L',1);
+            $alturaFila = $pdf->GetY() - $inicioY;
+
+            $pdf->SetXY($inicioX, $inicioY);
+            $pdf->Cell(25,$alturaFila,$codigoArticulo,1,0,'C',1);
+            $pdf->SetXY($productoX + 65, $inicioY);
+            $pdf->Cell(25,$alturaFila,$fila["Cantidad"] . ' ' . $fila["unidad"],1,0,'C',1);
+            $pdf->Cell(25,$alturaFila,$fila["Descuento"] . '%',1,0,'C',1);
+            $pdf->Cell(25,$alturaFila,'S/. '.number_format($precioVenta, 2),1,0,'C',1);
+            $pdf->Cell(25,$alturaFila,'S/. '.number_format($subTotal, 2),1,1,'C',1);
             $total = $fila["Total"];
         }
         $pdf->Ln(105);

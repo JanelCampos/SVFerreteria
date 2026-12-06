@@ -39,13 +39,22 @@
                     $cantidadActual = $data['Cantidad'];
                     // $precioMinimo = isset($data['Precio_Minimo']) ? floatval($data['Precio_Minimo']) : 0.00;
 
-                    $stockPorFactor = $cantidadActual * $factorAplicado;
+                    if ($factorAplicado <= 0) {
+                        header('Content-Type: application/json');
+                        echo json_encode([
+                            "resultado" => false,
+                            "mensaje" => "Factor de conversión inválido para la unidad seleccionada."
+                        ]);
+                        exit;
+                    }
+
+                    $stockPorFactor = round($cantidadActual * $factorAplicado, 4);
 
                     if ($stockPorFactor < $stockVenta) {
                         header('Content-Type: application/json');
                         echo json_encode([
                             "resultado" => false,
-                            "mensaje" => "Stock insuficiente. La cantidad en unidad base ({$stockPorFactor}) supera el stock disponible ({$cantidadActual})."
+                            "mensaje" => "Stock insuficiente. Disponible en unidad base: {$stockPorFactor}. Solicitado: {$stockVenta}."
                         ]);
                         exit;
                     }
@@ -92,7 +101,7 @@
                         );
 
                         if($query_insert->execute()){
-                            $cantidadActualizada = ($stockPorFactor - $stockVenta)/$factorAplicado;
+                            $cantidadActualizada = round(max(0, ($stockPorFactor - $stockVenta) / $factorAplicado), 8);
                             $query_update = $conexionDB->prepare("
                                 UPDATE articulos
                                 SET Cantidad = ?

@@ -322,7 +322,7 @@
 
     function actualizarStock($conexionDB, $id){
         $query = $conexionDB->prepare("
-            SELECT Cod_Articulo, Cantidad
+            SELECT Cod_Articulo, Cantidad, FactorAplicado
             FROM detalle_venta_articulos
             WHERE Cod_Venta = ?
         ");
@@ -334,7 +334,11 @@
                 $result = $query->get_result();
                 while($data = $result->fetch_assoc()){
                     $idArticulo = $data['Cod_Articulo'];
-                    $cantidad = $data['Cantidad'];
+                    $factor = floatval($data['FactorAplicado'] ?? 1);
+                    if ($factor <= 0) {
+                        return false;
+                    }
+                    $cantidad = round(floatval($data['Cantidad']) / $factor, 8);
 
                     $query_update = $conexionDB->prepare("
                         UPDATE articulos
@@ -342,7 +346,7 @@
                         WHERE IdArticulo = ?
                     ");
                     if($query_update){
-                        $query_update->bind_param("ii",$cantidad,$idArticulo);
+                        $query_update->bind_param("di",$cantidad,$idArticulo);
 
                         if(!$query_update->execute()){
                             return false;

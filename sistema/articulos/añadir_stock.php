@@ -35,10 +35,7 @@ if (!$IdArt) {
 }
 
 if ($CantidadOriginal > 0 && $factorSeleccionado > 0) {
-    $CantidadCalculada = round($CantidadOriginal * $factorSeleccionado, 4);
-    if ($CantidadAñadir <= 0) {
-        $CantidadAñadir = $CantidadCalculada;
-    }
+    $CantidadAñadir = round($CantidadOriginal / $factorSeleccionado, 8);
 } elseif ($CantidadAñadir <= 0) {
     echo json_encode(['resultado' => false, 'mensaje' => 'Ingrese una cantidad válida']);
     exit;
@@ -97,7 +94,7 @@ $msg = "Stock añadido: {$CantidadOriginal} {$unidadSeleccionada} = {$CantidadA�
 echo json_encode([
     'resultado' => true,
     'mensaje' => $msg,
-    'equivalenteUnidadPresentacion' => round($CantidadAñadir, 2),
+    'equivalenteUnidadPresentacion' => round($CantidadAñadir, 8),
     'unidadPresentacion' => $UnidadPresentacion,
     'cantidadOriginal' => round($CantidadOriginal, 4),
     'unidadOriginal' => $unidadSeleccionada,

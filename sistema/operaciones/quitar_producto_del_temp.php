@@ -29,7 +29,7 @@
                     $resultArticulo = $queryArticulo->get_result();
                     $dataArticulo = $resultArticulo->fetch_assoc();
                     $cantidadActual = floatval($dataArticulo['Cantidad']);
-                    $cantidadActualizada = $cantidadActual + ($cantidadDevolver/$factorAplicado);
+                    $cantidadActualizada = round($cantidadActual + ($cantidadDevolver / $factorAplicado), 8);
 
                     $query_update = $conexionDB->prepare("
                         UPDATE articulos

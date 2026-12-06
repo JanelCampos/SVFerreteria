@@ -31,10 +31,7 @@
     }
 
     if ($cantidadOriginal > 0 && $factorAplicado > 0) {
-        $salidaConvertida = round($cantidadOriginal / $factorAplicado, 4);
-        if ($cantidadSalida <= 0) {
-            $cantidadSalida = $salidaConvertida;
-        }
+        $cantidadSalida = round($cantidadOriginal / $factorAplicado, 8);
     } elseif ($cantidadSalida <= 0) {
         echo json_encode(['resultado' => false, 'mensaje' => 'Ingrese un valor válido']);
         exit;

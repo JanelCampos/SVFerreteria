@@ -19,7 +19,7 @@
                         $codArticulo = $producto['codArticulo'];
                         $factor = $producto['FactorAplicado'];
                         $cantidad = $producto['cantidad'];
-                        $cantidadDevolver = $cantidad / $factor;
+                        $cantidadDevolver = round($cantidad / $factor, 8);
                         
                         $query_update = $conexionDB->prepare("
                             UPDATE articulos

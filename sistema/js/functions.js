@@ -118,7 +118,7 @@ $(document).ready(function() {
                         // Utilizar $.each para iterar sobre el array
                         $.each(data, function(i, item) {
                             $('#resultadoBusqueda').append(item.IdArticulo + ' - ' + item.Nombre + ' - ' +
-                                item.Cantidad + ' - ' + parseFloat(item.Precio_Unitario).toFixed(2) + '<br>');
+                                parseFloat(item.Cantidad).toFixed(1) + ' - ' + parseFloat(item.Precio_Unitario).toFixed(2) + '<br>');
                         });
                     }
                 },
@@ -819,7 +819,7 @@ function mostrarFormulario(idFormulario, id){
                 var descuentos = resp.descuentos || [];
                 document.getElementById('idProducto').value = data.IdArticulo;
                 document.getElementById('nombreProducto').value = data.Nombre;
-                document.getElementById('stockProducto').value = data.Cantidad;
+                document.getElementById('stockProducto').value = parseFloat(data.Cantidad).toFixed(1);
                 document.getElementById('cantidadActual').value = data.Cantidad;
                 var precioMinimo = parseFloat(data.Precio_Minimo) || 0;
                 document.getElementById('precioMinimoArticulo').value = precioMinimo.toFixed(2);
@@ -1114,7 +1114,7 @@ function mostrarFormulario(idFormulario, id){
                 document.getElementById('idArticuloAñadir').value = data.datos.IdArticulo;
                 document.getElementById('nombreProductoAñadir').value = data.datos.Nombre;
                 document.getElementById('precio_compraAñadir').value = parseFloat(data.datos.Precio_Compra).toFixed(2);
-                document.getElementById('cantidadActualAñadir').value = data.datos.Cantidad;
+                document.getElementById('cantidadActualAñadir').value = parseFloat(data.datos.Cantidad).toFixed(1);
                 var selA = document.getElementById('unidadAñadirSelect');
                 selA.innerHTML = '';
                 var ub = (data.datos.Unidad_Presentacion || 'unidad').toString();
@@ -1216,7 +1216,7 @@ function mostrarFormulario(idFormulario, id){
             if(data.resultado){
                 document.getElementById('idArticuloSalida').value = data.datos.IdArticulo;
                 document.getElementById('nombreProductoSalida').value = data.datos.Nombre;
-                document.getElementById('cantidadActualSalida').value = data.datos.Cantidad;
+                document.getElementById('cantidadActualSalida').value = parseFloat(data.datos.Cantidad).toFixed(1);
                 var selS = document.getElementById('unidadSalidaSelect');
                 selS.innerHTML = '';
                 var ub = (data.datos.Unidad_Presentacion || 'unidad').toString();
@@ -1524,7 +1524,7 @@ async function get_articulo(id) {
         let resultadosHtml = '<ul> <h5>Resultados encontrados: '+ data.length + '</h5>';
         data.forEach(item => {
             resultadosHtml += `
-                <button type="button" class="list-group-item list-group-item-action list-group-item-info mt-1 rounded-end"  onclick="mostrarFormulario('añadirProducto',${item.IdArticulo})">${item.Nombre} - ${item.Cantidad} - ${rolUsuario == 1 ? Number(item.Precio_Compra).toFixed(2) : ""}</button>
+                <button type="button" class="list-group-item list-group-item-action list-group-item-info mt-1 rounded-end"  onclick="mostrarFormulario('añadirProducto',${item.IdArticulo})">${item.Nombre} - ${parseFloat(item.Cantidad).toFixed(1)} - ${rolUsuario == 1 ? Number(item.Precio_Compra).toFixed(2) : ""}</button>
             `;
         });
         resultadosHtml += '</ul>';
@@ -1766,7 +1766,7 @@ function cambiarUnidadVenta(){
     document.getElementById('unidadSeleccionada').value = unidad;
     document.getElementById('precioVenta').value = precioVentaUdM.toFixed(2);
     document.getElementById('precioMinimoMostrar').value = precioMinimo.toFixed(2);
-    document.getElementById('stockProducto').value = (parseFloat(cantidadActual.value) * factor).toFixed(2);
+    document.getElementById('stockProducto').value = (parseFloat(cantidadActual.value) * factor).toFixed(1);
     document.getElementById('precioMinimoArticulo').value = precioMinimo.toFixed(2);
 
     calcularDescuentoVenta();
@@ -1801,7 +1801,7 @@ function calcularDescuentoVenta(){
     console.log(aplicarDescuento);
     var descuentos = window._descuentosArticuloActual || [];
     var porcentajeDto = 0;
-    var cantidadEnBase = cantidad / factor;
+    var cantidadEnBase = cantidad * factor;
     for (var i = descuentos.length - 1; i >= 0; i--) {
         var d = descuentos[i] || {};
         var umbral = parseFloat(d.CantMinima || d.CantidadMinima || 0);
@@ -1871,7 +1871,7 @@ function añadirProducto(){
                 }
                 var data = resp.datos;
                 var cantidadReal = parseFloat(stockVenta) * parseFloat(factorAplicado);
-                var stockPorFactor = data.Cantidad * parseFloat(factorAplicado);
+                var stockPorFactor = Math.round(data.Cantidad * parseFloat(factorAplicado) * 10000) / 10000;
                 if(parseFloat(stockPorFactor) >= stockVenta){
                     if(parseFloat(precioVenta) > 0){
                         var url = '../operaciones/añadir_producto_al_temp.php?id='+idArticulo
@@ -4064,6 +4064,32 @@ function eliminarPretamo(){
     })
 }
 
+function actualizarFilaStockArticulo(idArticulo, articulo) {
+    var fila = document.getElementById('fila-' + idArticulo);
+    var cantidad = Number(articulo.Cantidad);
+    var stockAlerta = Number(articulo.Stock_Alerta);
+    var celdaStock = fila ? fila.querySelector('td:nth-child(5)') : null;
+    if (!celdaStock || !Number.isFinite(cantidad) || !Number.isFinite(stockAlerta)) {
+        throw new Error('No se pudo actualizar la cantidad o el estado del stock en la lista.');
+    }
+
+    celdaStock.textContent = cantidad.toFixed(1);
+    var badge = document.createElement('span');
+    badge.className = 'badge';
+    if (cantidad <= 0) {
+        badge.classList.add('bg-danger');
+        badge.textContent = 'Agotado';
+    } else if (cantidad <= stockAlerta) {
+        badge.classList.add('bg-warning', 'text-dark');
+        badge.textContent = 'Bajo';
+    } else {
+        badge.classList.add('bg-success');
+        badge.textContent = 'Bien';
+    }
+    celdaStock.appendChild(document.createTextNode(' '));
+    celdaStock.appendChild(badge);
+}
+
 function añadirStock(){
     var idArticulo = $('#idArticuloAñadir').val();
     var nombre = $('#nombreProductoAñadir').val();
@@ -4113,9 +4139,12 @@ function añadirStock(){
             })
             .then(response => response.json())
             .then(articulo => {
+                if (!articulo.resultado || !articulo.datos) {
+                    throw new Error(articulo.mensaje || 'No se pudo obtener el stock actualizado.');
+                }
+                actualizarFilaStockArticulo(idArticulo, articulo.datos);
+                document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(8)').textContent = parseFloat(articulo.datos.Precio_Compra).toFixed(2);
                 ocultarFormulario('añadirStock');
-                document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(4)').textContent = articulo.datos.Cantidad;
-                document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(7)').textContent = parseFloat(articulo.datos.Precio_Compra).toFixed(2);
                 mostrarAlertaExito(data.mensaje);
             })
              .catch(error => {
@@ -4300,6 +4329,8 @@ function agregarFilaUnidad(data){
     html += '<option value="m³" '+(u.Unidad==='m³'?'selected':'')+'>Metro cúbico (m³)</option>';
     html += '<option value="Par" '+(u.Unidad==='Par'?'selected':'')+'>Par (Par)</option>';
     html += '<option value="Doc" '+(u.Unidad==='Doc'?'selected':'')+'>Docena (Doc)</option>';
+    html += '<option value="Cto" '+(u.Unidad==='Cto'?'selected':'')+'>Ciento (Cto)</option>';
+    html += '<option value="Mil" '+(u.Unidad==='Mil'?'selected':'')+'>Millar (Mil)</option>';
     html += '<option value="Gal" '+(u.Unidad==='Gal'?'selected':'')+'>Galón (Gal)</option>';
     html += '<option value="Otro" '+(u.Unidad==='Otro'?'selected':'')+'>Otro</option>';
     html += '</select></div>';
@@ -4409,8 +4440,11 @@ function salidaStock(){
             })
             .then(response => response.json())
             .then(articulo => {
+                if (!articulo.resultado || !articulo.datos) {
+                    throw new Error(articulo.mensaje || 'No se pudo obtener el stock actualizado.');
+                }
+                actualizarFilaStockArticulo(idArticulo, articulo.datos);
                 ocultarFormulario('salidaStock');
-                document.getElementById('fila-' + idArticulo).querySelector('td:nth-child(4)').textContent = articulo.datos.Cantidad;
                 mostrarAlertaExito(data.mensaje);
             })
              .catch(error => {

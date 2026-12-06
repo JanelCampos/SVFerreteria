@@ -24,6 +24,10 @@
         echo json_encode(['resultado' => false, 'mensaje' => 'Debe ingresar valores válidos']);
         exit;
     }
+    if(mb_strlen($nombreProducto, 'UTF-8') > 255){
+        echo json_encode(['resultado' => false, 'mensaje' => 'El nombre del artículo no puede superar los 255 caracteres']);
+        exit;
+    }
 
     if($precioMinimo === null || $precioMinimo === ''){
         $precioMinimo = 0;

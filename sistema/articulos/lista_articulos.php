@@ -150,7 +150,7 @@
                         <td><?php echo $data["codigoBarras"]; ?></td>
                         <td><?php echo $data["nombreA"]; ?></td>
                         <td><?php echo $data["nombreC"] ? $data["nombreC"] : '<span class="text-muted">Sin asignar</span>'; ?></td>
-                        <td><?php echo $data["Cantidad"], $alerta_badge; ?></td>
+                        <td><?php echo number_format((float) $data["Cantidad"], 1, '.', ''), $alerta_badge; ?></td>
                         <td><?php echo $data["Stock_Alerta"]; ?></td>
                         <td><?php echo $data["Unidad_Presentacion"]; ?></td>
                         <?php if($_SESSION['rol'] == 1){ ?>
@@ -203,7 +203,7 @@
             </div>
             <div class="mb-3">
                 <label for="cantidadActualSalida">Cantidad actual</label>
-                <input type="number" name="cantidadActualSalida" id="cantidadActualSalida" disabled>
+                <input type="number" name="cantidadActualSalida" id="cantidadActualSalida" step="0.1" disabled>
             </div>
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
@@ -278,7 +278,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="nombreProductoEditar">Nombre del artículo</label>
-                            <input type="text" name="nombreProductoEditar" id="nombreProductoEditar">
+                            <input type="text" name="nombreProductoEditar" id="nombreProductoEditar" maxlength="255">
                         </div>
                         <div class="mb-3">
                             <label for="precioCompraEditar">Precio compra</label>
@@ -326,7 +326,7 @@
                                 <option value="Saco">Saco (Saco)</option>
                                 <option value="Bol">Bolsa (Bol)</option>
                                 <option value="Cja">Caja (Cja)</option>
-                                <option value="Pap">Paquete (Pap)</option>
+                                <option value="Paq">Paquete (Paq)</option>
                                 <option value="Bto">Bulto (Bto)</option>
                                 <option value="Rllo">Rollo (Rllo)</option>
                                 <option value="Cte">Carrete (Cte)</option>
@@ -335,6 +335,8 @@
                                 <option value="Jgo">juego (Jgo)</option>
                                 <option value="Par">Par (Par)</option>
                                 <option value="Doc">Docena (Doc)</option>
+                                <option value="Cto">Ciento (Cto)</option>
+                                <option value="Mil">Millar (Mil)</option>
                                 <option value="Bld">Balde (Bld)</option>
                                 <option value="Gal">Galón (Gal)</option>
                                 <option value="Otro">Otro</option>
@@ -387,7 +389,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="cantidadActualAñadir">Cantidad actual</label>
-                    <input type="number" name="cantidadActualAñadir" id="cantidadActualAñadir" disabled>
+                    <input type="number" name="cantidadActualAñadir" id="cantidadActualAñadir" step="0.1" disabled>
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
