@@ -3229,7 +3229,7 @@ function buscarArticulo(page = 1){
                     <td>${data.codigoBarras}</td>
                     <td>${data.nombreA}</td>
                     <td>${data.nombreC ? data.nombreC : '<span class="text-muted">Sin asignar</span>'}</td>
-                    <td>${data.Cantidad}${badgeStock}</td>
+                    <td>${cantidad.toFixed(1)}${badgeStock}</td>
                     <td>${data.Stock_Alerta}</td>
                     <td>${data.Unidad_Presentacion}</td>
                     ${rolUsuario == 1 ? `<td>S/. ${Number(data.Precio_Compra).toFixed(2)}</td>` : "" }
