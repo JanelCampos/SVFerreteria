@@ -132,8 +132,7 @@ if (isset($_GET['idVenta'])) {
 
     $pdf->Ln(4);
     $pdf->SetFont('Arial', 'B', 9);
-    $total = number_format($datosVenta[0]['Total'], 1);
-    $pdf->Cell($printableWidth, 6, 'Total: S/. ' . number_format($total, 1), 0, 1, 'R');
+    $pdf->Cell($printableWidth, 6, 'Total: S/. ' . number_format($datosVenta[0]['Total'], 1), 0, 1, 'R');
 
     if($saldo > 0 ){
         $pdf->SetFont('Arial', '', 8);
